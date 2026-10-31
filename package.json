@@ -1,0 +1,8 @@
+{
+  "name": "workbench-marketing",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {"dev": "next dev --webpack --hostname 127.0.0.1", "build": "next build --webpack && node scripts/normalize-static-export.mjs", "typecheck": "tsc --noEmit"},
+  "dependencies": {"next": "16.4.3", "react": "latest", "react-dom": "latest", "motion": "14.9.0", "@fontsource-variable/instrument-sans": "latest"},
+  "devDependencies": {"typescript": "latest", "@types/node": "latest", "@types/react": "latest", "@types/react-dom": "latest", "tailwindcss": "latest", "@tailwindcss/postcss": "latest"}
+}
