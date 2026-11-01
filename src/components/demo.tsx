@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ActionLink, Arrow } from './site';
-import { ReviewSheet } from './home';
+import { ReviewSheet } from './review-sheet';
 
 const steps = ['The brief', 'The conversation', 'The review', 'Other approaches'];
 const suggested = ['Who are we designing for?', 'How will we know this helped?', 'What constraints should I consider?'];

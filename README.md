@@ -20,4 +20,4 @@ Open http://127.0.0.1:3000. For a production static export, run `npm run build`;
 - Supply the account/billing support destination before treating Support as production product support.
 - Replace illustrative product examples with approved screens when available. Do not remove the demo disclosure unless a live integration is implemented.
 
-The site uses locally hosted Instrument Sans, original SVG foliage shadows, CSS paper materials, and Motion. No remote stock assets, customer claims or testimonials are included. `DESIGN.md`, `PRODUCT.md` and `BUILD-SPEC.md` document the design and product constraints.
+The site uses locally hosted DM Sans and Newsreader, original SVG foliage shadows, CSS paper materials, compact draggable folders, five interactive motion studies, and Motion. No remote stock assets, customer claims or testimonials are included. `DESIGN.md`, `PRODUCT.md` and `BUILD-SPEC.md` document the design and product constraints.

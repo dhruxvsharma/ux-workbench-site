@@ -3,15 +3,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, useId } from 'react';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig, LayoutGroup } from 'motion/react';
 import { practiceHref } from '@/lib/config';
 
-export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <span className={`arrow-slot ${diagonal ? 'diagonal' : ''}`} aria-hidden="true">{[0, 1].map(i => <svg key={i} viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>)}</span>;
-}
+export function Arrow({ diagonal = false }: { diagonal?: boolean }) { return <span className={`arrow-slot ${diagonal ? 'diagonal' : ''}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" /></svg></span>; }
 export function Mark() { return <svg className="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 5v22h22M12 5v22M20 5v22M5 12h22M5 20h22M6 26 26 6" stroke="currentColor" strokeWidth="1.5" /></svg>; }
 export function ActionLink({ href = practiceHref, children, secondary = false, dark = false }: { href?: string; children: React.ReactNode; secondary?: boolean; dark?: boolean }) {
-  return <Link href={href} className={`button ${secondary ? 'secondary' : ''} ${dark ? 'dark' : ''}`}>{children}<Arrow /></Link>;
+  return <Link href={href} className={`button ${secondary ? 'secondary' : ''} ${dark ? 'dark' : ''}`}><span className="button-label"><span>{children}</span><span aria-hidden="true">{children}</span></span><span className="button-orb"><Arrow /></span></Link>;
 }
 export function Dialog({ title, children, onClose }: { title: string; children: React.ReactNode; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null); const titleId = useId();
@@ -48,24 +46,28 @@ export const faqs = [
 ];
 export function FAQ({ limit }: { limit?: number }) { return <div className="faq-list">{faqs.slice(0, limit).map(f => <details key={f.q}><summary>{f.q}<span className="plus" aria-hidden="true" /></summary><p>{f.a}</p></details>)}</div>; }
 export function SiteShell({ children }: { children: React.ReactNode }) {
-  const path = usePathname(); const [menu, setMenu] = useState(false);
-  useEffect(() => { setMenu(false); }, [path]);
-  useEffect(() => { const h = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false); }; window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h); }, []);
-  const links = [{ href: '/#how-it-works', title: 'How it works' }, { href: '/demo/', title: 'The demo' }, { href: '/learn/', title: 'Learn' }];
+  const path = usePathname(); const [menu, setMenu] = useState(false); const [hovered, setHovered] = useState<string | null>(null); const menuToggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => { setMenu(false); setHovered(null); }, [path]);
+  useEffect(() => { const h = (e: KeyboardEvent) => { if (e.key === 'Escape' && menu) { setMenu(false); menuToggle.current?.focus(); } }; window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h); }, [menu]);
+  const links = [{ href: '/#how-it-works', title: 'Practice' }, { href: '/learn/', title: 'Learn' }, { href: '/support/', title: 'Support' }];
+  const active = path.startsWith('/learn') ? '/learn/' : path.startsWith('/support') ? '/support/' : '/#how-it-works';
   return <MotionConfig reducedMotion="user" transition={{ ease: [.22, 1, .36, 1], duration: .32 }}>
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className={`site-header ${path === '/' ? 'on-mat' : ''}`}>
-      <Link className="brand" href="/" aria-label="Workbench home"><Mark /><span>workbench</span></Link>
-      <nav className="desktop-nav" aria-label="Main navigation">{links.map(l => <Link key={l.href} className={path === l.href ? 'current' : ''} href={l.href}>{l.title}<span /></Link>)}</nav>
-      <Link className="header-cta" href={practiceHref}>Take a seat<Arrow /></Link>
-      <button className={`menu-toggle icon-button ${menu ? 'is-open' : ''}`} aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} aria-controls="mobile-navigation" onClick={() => setMenu(!menu)}><span /><span /></button>
-    </header>
-    <AnimatePresence>{menu && <motion.nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{links.map(l => <Link key={l.href} href={l.href} onClick={() => setMenu(false)}>{l.title}<Arrow /></Link>)}<Link href="/support/" onClick={() => setMenu(false)}>Support<Arrow /></Link></motion.nav>}</AnimatePresence>
+    <motion.header layoutRoot className={`site-header ${path === '/' ? 'on-mat' : ''}`}>
+      <Link className="brand" href="/" aria-label="Workbench home"><span className="brand-tile"><Mark /></span><span>workbench</span></Link>
+      <LayoutGroup id="navigation"><nav className="desktop-nav" aria-label="Main navigation" onMouseLeave={() => setHovered(null)}>{links.map(l => <Link key={l.href} className={active === l.href ? 'current' : ''} href={l.href} onMouseEnter={() => setHovered(l.href)} onFocus={() => setHovered(l.href)} onBlur={() => setHovered(null)}>{(hovered || active) === l.href && <motion.span className="nav-highlight" layoutId="nav-highlight" transition={{ type: 'spring', stiffness: 420, damping: 35 }} />}<span className="nav-label">{l.title}</span></Link>)}</nav></LayoutGroup>
+      <Link className="header-cta" href={practiceHref}><span>Try a round</span><Arrow diagonal /></Link>
+      <button ref={menuToggle} className={`menu-toggle icon-button ${menu ? 'is-open' : ''}`} aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu} aria-controls="mobile-navigation" onClick={() => setMenu(!menu)}><span /><span /></button>
+    </motion.header>
+    <AnimatePresence>{menu && <motion.nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{links.map(l => <Link key={l.href} href={l.href} onClick={() => setMenu(false)}>{l.title}<Arrow /></Link>)}</motion.nav>}</AnimatePresence>
     {children}
     <footer className="site-footer">
-      <div className="footer-top"><div><span className="footer-caption">There’s room for another attempt.</span><h2>Good thinking<br />takes practice.</h2><ActionLink>Try a practice round</ActionLink></div><div className="footer-note"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M15 66c30-38 63-36 61-11-2 16-31 25-37 11-10-23 39-53 50-36M75 30l14-1 1 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg><p>A place to make a start,<br />change your mind,<br />and try again.</p></div></div>
-      <div className="footer-bottom"><Link className="brand" href="/"><Mark /><span>workbench</span></Link><nav aria-label="Footer navigation"><Link href="/demo/">Demo</Link><Link href="/learn/">Learn</Link><Link href="/support/">Support</Link></nav><button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Back to top<Arrow diagonal /></button></div>
-      <div className="footer-ruler" aria-hidden="true" />
+      <div className="closing-scene">
+        <svg className="closing-landscape" viewBox="0 0 1440 520" fill="none" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stopColor="#e8f0e7"/><stop offset="1" stopColor="#f8f9f2"/></linearGradient><linearGradient id="hill" x2="1" y2="1"><stop stopColor="#bdcfad"/><stop offset="1" stopColor="#e8edde"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h1440v520H0z"/><circle cx="1130" cy="126" r="51" fill="#f9edc3"/><path d="M0 390c145-108 229-69 347-7s215 69 369 3 230-63 389 5 224 21 335-21v150H0Z" fill="#e5ecd9"/><path d="M0 429c185-118 275-56 391 5s235 49 369-6 248-38 386 3 217 43 294-9v98H0Z" fill="url(#hill)"/><path d="M0 465c190-35 235 64 433 29 135-24 227-43 361-6 193 52 287-53 646-13v45H0Z" fill="#9bb48d"/><g stroke="#729365" strokeWidth="1" opacity=".35"><path d="M-20 455c157-68 273 56 433 28M-15 468c157-68 273 56 433 28M-10 481c157-68 273 56 433 28M1040 445c148-39 238 20 417-2M1040 458c148-39 238 20 417-2M1040 471c148-39 238 20 417-2"/></g><g stroke="#7c9471" strokeWidth="1.1" opacity=".6"><path d="m145 374 1 24m-9-17 9 6 8-11M1290 395l1 28m-8-19 9 7 9-14M182 456l1 19m-7-15 7 5 6-9"/></g><path d="m109 197 68-17-35 48-8-23-25-8Zm25 8 43-25" fill="#fbfcf4" stroke="#c5d1bd" strokeWidth="1.2"/><path d="M63 247c10-27 33-47 58-42" stroke="#a7b99b" strokeWidth="1.2" strokeDasharray="3 5"/><path d="M1224 218c13-16 28-19 39-6m-16 1c8-10 19-13 29-5" stroke="#84977b" strokeWidth="1.3" strokeLinecap="round"/></svg>
+        <div className="closing-copy"><h2>Come with a question.<br /><em>Leave with a next step.</em></h2><p>Your next interview doesn’t have to be your next rehearsal.</p><ActionLink dark>Find your starting point</ActionLink></div>
+      </div>
+      <div className="footer-links wrap"><div className="footer-brand"><Link className="brand" href="/"><span className="brand-tile"><Mark /></span><span>workbench</span></Link><p>A little space to practise<br />the way you think.</p></div><nav aria-label="Practice links"><span>Find your feet</span><Link href="/demo/">Try the demo</Link><Link href="/#how-it-works">How practice works</Link><Link href="/demo/?step=approaches">Explore other approaches</Link></nav><nav aria-label="Learning links"><span>Keep learning</span><Link href="/learn/">The learning path</Link><Link href="/learn/">Sample lessons</Link><Link href="/demo/?step=review">Understand your review</Link></nav><nav aria-label="Help links"><span>A little guidance</span><Link href="/support/">Support</Link><Link href="/#questions">Common questions</Link><Link href="/support/">About the practice</Link></nav></div>
+      <div className="footer-bottom wrap"><span>For the messy middle of design.</span><span>Think. Try. Try again.</span><button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Back to top<Arrow diagonal /></button></div>
     </footer>
   </MotionConfig>;
 }

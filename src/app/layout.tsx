@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
-import '@fontsource-variable/instrument-sans';
-import './globals.css';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import './product-pages.css';
+import './globals-v2.css';
 import { SiteShell } from '@/components/site';
 
 export const metadata: Metadata = {

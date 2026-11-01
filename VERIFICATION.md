@@ -1,28 +1,24 @@
-# Verification — 1 November 2026
+# Second-draft verification — 2 November 2026
 
-Production static build and TypeScript check passed. Visual QA used the exported production output in Chrome, with one desktop/mobile inspection pass and one confirmation pass after corrections.
+## Build and layout
+- Production Next.js static export and TypeScript passed.
+- Desktop 1440×1000 and mobile 390×844 captures of Home, Demo, Learn and Support; each document's scroll width equalled its viewport width.
+- An additional 375px interaction run had no horizontal overflow.
+- DM Sans and Newsreader loaded locally. The hero's normal and italic serif faces loaded.
+- Zero failed HTTP resources and zero page exceptions during the final visual run.
+- One batched visual review, one correction batch and one confirmation pass. Corrections increased supporting copy contrast/size, improved feedback illustration clearance, enlarged touch targets, and corrected navigation focus/state behavior.
 
-## Confirmed
-
-- Home, Demo, Learn and Support at 1440×1000 and 390×844. Document scroll width matched viewport width on all eight route/size combinations.
-- Instrument Sans Variable loaded locally on every route.
-- Zero failed HTTP resources and zero page exceptions in the confirmation run.
-- Client navigation Home → Demo → Learn succeeded using the static export.
-- Folder preview dialog opens, traps focus, closes on Escape, and restores focus to its trigger after the exit transition.
-- Mobile navigation opens and closes with Escape.
-- Scripted questions produce the expected sample responses; scratchpad edits work.
-- Review and alternate-approach stages render; the approach toggle changes the breakdown.
-- Sample lesson answers show feedback and update this-visit completion.
-- Support search filters answers; an unmatched query shows a reset action that restores all seven answers.
-- Reduced-motion preference disables foliage animation.
-
-## Corrections from the first pass
-
-- Moved leaf shadows behind the hero text and controls to preserve legibility.
-- Shortened review and learning headings to improve wrapping.
-- Normalised nested Windows static-export segment filenames; the original files are retained. Navigation was confirmed after the correction.
-- Enlarged conversation-mode controls to 44px.
+## Interaction checks
+- Folder pointer dragging does not open the dialog. Clicking opens it after dragging ends.
+- Dialog traps focus, closes on Escape and restores focus to the folder.
+- Reset restores folder positions; keyboard arrow movement works.
+- All five bento studies respond to their controls: questions, review criteria, process nodes, perspectives and lesson concepts.
+- Automatic previews can pause/resume, pause outside the viewport, and remain paused under reduced motion.
+- Reflection tabs update the assumption/question/decision thought, and FAQ disclosures open.
+- Mobile navigation reaches Learn. Sample lesson feedback, completion and Escape remain functional.
+- Support search empty state resets to all seven answers.
+- The existing scripted Demo conversation still responds to clarifying questions.
+- Reduced motion disables leaf-shadow animation.
 
 ## Boundaries
-
-This is a marketing website with illustrative interactions. The actual AI interviewer, real assessment, authentication and product whiteboard belong to the existing product and are not connected here. No claims about pricing, customer counts or interview outcomes were added. Brand and product/support destinations still require founder input. A remote Site identity was registered, but source upload and publication were blocked by automatic approval review; no version was uploaded or deployed.
+“workbench” is a working name. Product destination, pricing and actual support destination are still unspecified. The website uses conceptual studies and scripted examples, not private product screens or a real AI connection. No actual assessment or microphone recording occurs in the marketing demo. Sites publication remains separate from GitHub source storage and has not been performed.
