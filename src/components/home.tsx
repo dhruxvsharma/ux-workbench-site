@@ -29,7 +29,7 @@ export function Home() {
     <section className="workbench-hero mat">
       <div className="sunlight" aria-hidden="true" /><div className="leaf-shadow" aria-hidden="true" /><div className="leaf-shadow second" aria-hidden="true" /><div className="mat-edge" aria-hidden="true" />
       <motion.div className="hero-copy" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, ease: [.22, 1, .36, 1] }}>
-        <h1><span className="hero-phrase" data-note="Make the unknown discussable">A place to practise</span><br /><em className="hero-phrase" data-note="Questions · assumptions · decisions">thinking on your feet.</em></h1>
+        <h1 aria-label="A place to practise thinking on your feet."><span className="hero-phrase" data-note="Make the unknown discussable">A place to practise</span><br /><em className="hero-phrase" data-note="Questions · assumptions · decisions">thinking on your feet.</em></h1>
         <p>Ask the questions. Work through the unknowns.<br className="desktop-break" /> Get a little more comfortable explaining your thinking.</p>
         <div className="hero-actions"><ActionLink>Try a practice round</ActionLink><ActionLink href="#how-it-works" secondary>What’s inside?</ActionLink></div>
       </motion.div>
