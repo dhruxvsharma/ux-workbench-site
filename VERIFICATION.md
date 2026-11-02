@@ -1,4 +1,11 @@
-# Second-draft verification — 2 November 2026
+# Third-draft verification — 2 November 2026
+
+## Reference and revision checks
+- Studied all nine supplied motion references through eight-frame contact sheets per recording.
+- Removed the hero eyebrow and the bento footnote called out in critique.
+- Verified the navigation transitions from the wide `is-expanded` hero state to the `is-compact` paper state after scrolling 700px.
+- Desktop 1440×1000 and mobile 390×844 full-page visual review completed in one bounded pass plus one correction pass.
+- No horizontal overflow at either viewport. The correction pass fixed desktop CTA alignment and mobile reflection-card clipping.
 
 ## Build and layout
 - Production Next.js static export and TypeScript passed.
